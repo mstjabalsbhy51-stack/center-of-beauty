@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: whatsapp-ai-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: BUSINESS_NAME
+        value: Center of Beauty
+      - key: MISTRAL_MODEL
+        value: mistral-small-latest
+      - key: TWILIO_VALIDATE_SIGNATURE
+        value: "true"
+      - key: PUBLIC_URL
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_NUMBER
+        sync: false
+      - key: STAFF_WHATSAPP_NUMBER
+        sync: false
