@@ -20,25 +20,32 @@
 2. **مفتاح Mistral**: من [console.mistral.ai](https://console.mistral.ai) -> API Keys (خطة Experiment المجانية تكفي للتجربة).
 3. **استضافة**: منصة مجانية مثل [Render](https://render.com) (Web Service) أو أي host يشغّل Node.js.
 
-## الإعداد
+## الإعداد السريع (5 دقائق)
+
+1. **انشر السيرفر بضغطة زر** (مجاني):
+
+   [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mstjabalsbhy51-stack/center-of-beauty)
+
+   سيسألك Render عن المتغيرات التي تحتاج قيماً (المفاتيح أدناه) — املأها في نفس الصفحة، وبعد النشر ضع رابط الخدمة في `PUBLIC_URL` (مثال: `https://whatsapp-ai-bot.onrender.com`).
+
+2. **مفتاح Mistral**: [console.mistral.ai](https://console.mistral.ai) -> API Keys -> Create new key (الخطة المجانية Experiment تكفي)، وضعه في `MISTRAL_API_KEY`.
+3. **Twilio**: أنشئ حساباً في [console.twilio.com](https://console.twilio.com)، وفعّل WhatsApp Sandbox من Messaging > Try it out > Send a WhatsApp message. خذ من الصفحة: Account SID، Auth Token، ورقم واتساب Sandbox (`+14155238886`)، وضعها في المتغيرات.
+4. **رقم الموظف**: ضع رقم موظف خدمة العملاء مع رمز الدولة في `STAFF_WHATSAPP_NUMBER` (مثال: `+9665XXXXXXXX`).
+5. **عدّل** `business-info.txt` بمعلومات مركزك الحقيقية (الخدمات، الأسعار، أوقات العمل) — البوت لا يخترع معلومات غير موجودة فيها.
+6. **اربط Twilio بالسيرفر**: من WhatsApp sandbox settings ضع في "When a message comes in" الرابط `https://<رابط-سيرفرك>/webhook` بالطريقة **POST**.
+7. **جرّب**: من واتسابك أرسل `join <كود-الـsandbox>` للرقم التجريبي، ثم "مرحبا، كم سعر قص الشعر؟" ثم "أريد موظف".
+
+للإنتاج لاحقاً: فعّل رقم WhatsApp Business معتمد في Twilio (Messaging > Senders > WhatsApp senders) بدل الـ Sandbox.
+
+## الإعداد اليدوي (بديل عن الزر)
 
 ```bash
 npm install
 cp .env.example .env
-# افتح .env واملأ: MISTRAL_API_KEY, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN,
-# TWILIO_WHATSAPP_NUMBER, STAFF_WHATSAPP_NUMBER
+# افتح .env واملأ المفاتيح
 npm start        # يعمل على http://localhost:3000
 npm test
 ```
-
-عدّل `business-info.txt` بمعلومات مركزك الحقيقية (الخدمات، الأسعار، أوقات العمل) — البوت لا يخترع معلومات غير موجودة فيها.
-
-## الربط مع Twilio
-
-1. انشر السيرفر (مثال على Render: Build command `npm install`، Start command `npm start`).
-2. من Twilio Console > Messaging > Try it out > WhatsApp sandbox settings، ضع في **"When a message comes in"** الرابط: `https://<رابط-سيرفرك>/webhook` بالطريقة **POST**.
-3. اضبط متغير `PUBLIC_URL` على الرابط العام للسيرفر ليعمل التحقق من التوقيع.
-4. من واتسابك أرسل `join <كود-الـsandbox>` للرقم التجريبي، ثم جرّب: "مرحبا، كم سعر قص الشعر؟" ثم "أريد موظف".
 
 ## متغيرات البيئة
 
